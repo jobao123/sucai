@@ -81,17 +81,6 @@
       color: var(--sticker);
       letter-spacing: -.03em;
     }
-    #count {
-      font-family: var(--display);
-      background: var(--sticker);
-      color: var(--ink);
-      border: 3px solid var(--ink);
-      border-radius: 999px;
-      padding: 7px 12px 5px;
-      font-size: 15px;
-      box-shadow: 3px 3px 0 var(--ink);
-      white-space: nowrap;
-    }
     .lead {
       margin: 12px 0 0;
       color: var(--on-tarp);
@@ -99,6 +88,37 @@
       line-height: 1.55;
       max-width: 28em;
     }
+
+    .piles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .pile {
+      flex: 1 1 calc(50% - 8px);
+      min-width: 132px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 16px;
+      line-height: 1.1;
+      padding: 9px 12px 7px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .pile.is-on {
+      background: var(--sticker);
+    }
+    .pile .n {
+      font-size: 18px;
+    }
+    .pile:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
 
     #deck { margin-top: 22px; min-height: 280px; }
     .card {
@@ -168,10 +188,27 @@
       opacity: .7;
     }
 
+    #btn-write {
+      display: block;
+      width: 100%;
+      margin-top: 22px;
+      background: var(--ink);
+      color: var(--sticker);
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      font-family: var(--display);
+      font-size: 24px;
+      line-height: 1.1;
+      padding: 16px 16px 14px;
+    }
+    #btn-write:active { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+    #btn-write:disabled { opacity: .45; cursor: default; transform: none; }
+
     .actions {
       display: flex;
       gap: 14px;
-      margin-top: 28px;
+      margin-top: 16px;
       justify-content: center;
     }
     .verdict {
@@ -227,58 +264,6 @@
     }
     #empty p { margin: 10px 0 0; font-size: 16px; }
 
-    #toggle-shelves {
-      display: block;
-      width: 100%;
-      margin-top: 22px;
-      background: var(--ink);
-      color: var(--sticker);
-      border: 4px solid var(--ink);
-      border-radius: 999px;
-      font-family: var(--display);
-      font-size: 18px;
-      padding: 12px 16px 10px;
-      box-shadow: 3px 3px 0 rgba(27, 12, 58, .28);
-    }
-    #shelves { margin-top: 16px; }
-    #shelves h2 {
-      margin: 16px 0 8px;
-      font-family: var(--display);
-      font-size: 22px;
-      color: var(--on-tarp);
-    }
-    .shelf-item {
-      background: var(--paper);
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      padding: 12px 12px 10px;
-      margin: 0 0 10px;
-    }
-    .shelf-item h3 {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.35;
-      font-weight: 650;
-    }
-    .shelf-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-    .mini {
-      flex: 1 1 80px;
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-family: var(--display);
-      font-size: 15px;
-      background: var(--paper);
-    }
-    .mini.is-on { background: var(--sticker); }
-    .mini.up.is-on { background: var(--tarp-deep); color: var(--paper); }
-    .shelf-empty { color: var(--on-tarp); margin: 0; font-size: 14px; }
-
     #toast {
       position: fixed;
       left: 50%;
@@ -302,8 +287,15 @@
     }
     #toast.bad { color: #D6ECFF; }
 
+    #btn-write[hidden],
+    #actions[hidden],
+    #btn-skip[hidden],
+    #empty[hidden] {
+      display: none !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .card, #toast, .verdict { transition: none !important; }
+      .card, #toast, .verdict, #btn-write, .pile { transition: none !important; }
       .card { transform: none; }
       .card.is-out { opacity: 1; }
     }
@@ -316,12 +308,19 @@
         <div class="kicker">JO 的</div>
         <h1>素材</h1>
       </div>
-      <div id="count">还剩 0 / 0</div>
     </header>
-    <p class="lead">一张一张看。点 👍 想发，点 🗑️ 放下，我会收到。</p>
+    <p class="lead">分堆看，一张一张翻。想发的，再去写。</p>
+
+    <nav class="piles" id="piles" aria-label="素材堆">
+      <button type="button" class="pile is-on" data-pile="open" aria-pressed="true">待看 <span class="n" id="n-open">0</span></button>
+      <button type="button" class="pile" data-pile="up" aria-pressed="false">想发 <span class="n" id="n-up">0</span></button>
+      <button type="button" class="pile" data-pile="down" aria-pressed="false">已放下 <span class="n" id="n-down">0</span></button>
+      <button type="button" class="pile" data-pile="posted" aria-pressed="false">已发 <span class="n" id="n-posted">0</span></button>
+    </nav>
 
     <section id="deck" aria-live="polite"></section>
 
+    <button type="button" id="btn-write" hidden>去写</button>
     <div class="actions" id="actions">
       <button type="button" class="verdict" id="btn-up">
         <span class="emo" aria-hidden="true">👍</span>
@@ -335,16 +334,8 @@
     <button type="button" id="btn-skip">下一条</button>
 
     <section id="empty" hidden>
-      <h2>这轮看完了</h2>
+      <h2 id="empty-title">这堆还是空的</h2>
       <p id="empty-copy"></p>
-    </section>
-
-    <button type="button" id="toggle-shelves">想发 / 已放下</button>
-    <section id="shelves" hidden>
-      <h2>想发</h2>
-      <div id="up-list"></div>
-      <h2>已放下</h2>
-      <div id="down-list"></div>
     </section>
   </div>
   <p id="toast" hidden>已记下</p>
@@ -353,10 +344,16 @@
     var ANSWER_URL = "https://ntfy.sh/awYUg0BYzt6ppb_fqfqGg3bVwUvCFnbRaEZmdPqolM0";
     var DATA_URL = "./data.json";
     var LS_KEY = "sucai:ratings";
+    var PILES = [
+      { id: "open", label: "待看" },
+      { id: "up", label: "想发" },
+      { id: "down", label: "已放下" },
+      { id: "posted", label: "已发" }
+    ];
     var rawData = { items: [], updated_at: "" };
-    var cursor = 0;
+    var pile = "open";
+    var cursors = { open: 0, up: 0, down: 0, posted: 0 };
     var busy = {};
-    var shelvesOpen = false;
     var toastTimer;
 
     function nowISO() {
@@ -397,9 +394,20 @@
       localStorage.setItem(LS_KEY, JSON.stringify(map));
     }
 
-    function ratingOf(id) {
-      var row = readLocal()[id];
-      return row && (row.rating === "up" || row.rating === "down") ? row.rating : "";
+    function normalizeStatus(s) {
+      if (s === "up" || s === "want-to-post") return "up";
+      if (s === "down" || s === "dismissed") return "down";
+      if (s === "posted") return "posted";
+      return "open";
+    }
+
+    function statusOf(item) {
+      if (!item) return "open";
+      var row = readLocal()[item.id];
+      if (row && (row.rating === "up" || row.rating === "down" || row.rating === "posted")) {
+        return row.rating;
+      }
+      return normalizeStatus(item.status);
     }
 
     function recordLocal(item, rating) {
@@ -424,32 +432,29 @@
       return rawData.items || [];
     }
 
-    function remaining() {
-      return items().filter(function (it) { return !ratingOf(it.id); });
+    function inPile(id) {
+      return items().filter(function (it) { return statusOf(it) === id; });
+    }
+
+    function cursorOf(id) {
+      var list = inPile(id);
+      var n = cursors[id] || 0;
+      if (n < 0) n = 0;
+      if (list.length && n >= list.length) n = 0;
+      cursors[id] = n;
+      return n;
     }
 
     function current() {
-      var list = remaining();
+      var list = inPile(pile);
       if (!list.length) return null;
-      if (cursor < 0) cursor = 0;
-      if (cursor >= list.length) cursor = 0;
-      return list[cursor];
+      return list[cursorOf(pile)];
     }
 
     function findItem(id) {
       var found = null;
       items().forEach(function (it) { if (it.id === id) found = it; });
       return found;
-    }
-
-    function focusItem(id) {
-      var list = remaining();
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id === id) {
-          cursor = i;
-          return;
-        }
-      }
     }
 
     function domainOf(href) {
@@ -474,78 +479,74 @@
       return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     }
 
-    function renderShelves() {
-      var up = [];
-      var down = [];
-      items().forEach(function (it) {
-        var r = ratingOf(it.id);
-        if (r === "up") up.push(it);
-        if (r === "down") down.push(it);
+    function pileLabel(id) {
+      var found = id;
+      PILES.forEach(function (p) { if (p.id === id) found = p.label; });
+      return found;
+    }
+
+    function emptyCopy(id) {
+      if (id === "open") return "待看看完了。想发的，到那一堆再去写。";
+      if (id === "up") return "还没有想发的。在待看里点 👍。";
+      if (id === "down") return "还没有放下的。";
+      return "还没有已发的。";
+    }
+
+    function renderPiles() {
+      PILES.forEach(function (p) {
+        var count = inPile(p.id).length;
+        var n = document.getElementById("n-" + p.id);
+        if (n) n.textContent = String(count);
+        var btn = document.querySelector('.pile[data-pile="' + p.id + '"]');
+        if (!btn) return;
+        var on = pile === p.id;
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      function row(it, rating) {
-        return '<div class="shelf-item" data-id="' + escapeHtml(it.id) + '">' +
-          "<h3>" + escapeHtml(it.title) + "</h3>" +
-          '<div class="shelf-actions">' +
-            '<button type="button" class="mini up' + (rating === "up" ? " is-on" : "") + '" data-id="' + escapeHtml(it.id) + '" data-rating="up">👍 想发</button>' +
-            '<button type="button" class="mini down' + (rating === "down" ? " is-on" : "") + '" data-id="' + escapeHtml(it.id) + '" data-rating="down">🗑️ 放下</button>' +
-          "</div></div>";
-      }
-      document.getElementById("up-list").innerHTML = up.length
-        ? up.map(function (it) { return row(it, "up"); }).join("")
-        : '<p class="shelf-empty">还没有想发的。</p>';
-      document.getElementById("down-list").innerHTML = down.length
-        ? down.map(function (it) { return row(it, "down"); }).join("")
-        : '<p class="shelf-empty">还没有放下的。</p>';
-      var toggle = document.getElementById("toggle-shelves");
-      toggle.textContent = "想发 " + up.length + "  ·  已放下 " + down.length;
-      toggle.hidden = (up.length + down.length) === 0 && !shelvesOpen;
-      document.getElementById("shelves").hidden = !shelvesOpen;
     }
 
     function render() {
-      var list = remaining();
-      var total = items().length;
+      var list = inPile(pile);
       var item = current();
-      document.getElementById("count").textContent = "还剩 " + list.length + " / " + total;
+      renderPiles();
       var deck = document.getElementById("deck");
       var actions = document.getElementById("actions");
       var skip = document.getElementById("btn-skip");
+      var writeBtn = document.getElementById("btn-write");
       var empty = document.getElementById("empty");
       if (!item) {
         deck.innerHTML = "";
         actions.hidden = true;
         skip.hidden = true;
+        writeBtn.hidden = true;
         empty.hidden = false;
-        var upN = 0, downN = 0;
-        items().forEach(function (it) {
-          var r = ratingOf(it.id);
-          if (r === "up") upN += 1;
-          if (r === "down") downN += 1;
-        });
-        document.getElementById("empty-copy").textContent =
-          "想发 " + upN + " 条，放下 " + downN + " 条。想改主意，到下面再点一次就行。";
-        if (upN + downN > 0) shelvesOpen = true;
-      } else {
-        actions.hidden = false;
-        skip.hidden = false;
-        empty.hidden = true;
-        var n = cursor + 1;
-        var num = String(n).padStart(2, "0");
-        deck.innerHTML =
-          '<article class="card" data-id="' + escapeHtml(item.id) + '">' +
-            '<div class="card-top"><span class="idx">' + num + '</span>' +
-            '<span class="pos">' + n + " / " + list.length + " 还在看</span></div>" +
-            "<h2>" + escapeHtml(item.title) + "</h2>" +
-            '<p class="why">' + escapeHtml(item.why || "") + "</p>" +
-            '<a class="orig" href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener noreferrer">' +
-              '<span class="orig-label">打开' + domainOf(item.link) + "</span>" +
-              '<span class="orig-url">' + escapeHtml(item.link) + "</span></a>" +
-          "</article>";
-        skip.disabled = list.length < 2;
-        document.getElementById("btn-up").disabled = !!busy[item.id];
-        document.getElementById("btn-down").disabled = !!busy[item.id];
+        document.getElementById("empty-title").textContent = "这堆还是空的";
+        document.getElementById("empty-copy").textContent = emptyCopy(pile);
+        return;
       }
-      renderShelves();
+      empty.hidden = true;
+      var showWrite = pile === "up";
+      var showRate = pile !== "posted";
+      writeBtn.hidden = !showWrite;
+      actions.hidden = !showRate;
+      skip.hidden = false;
+      var n = cursorOf(pile) + 1;
+      var num = String(n).padStart(2, "0");
+      deck.innerHTML =
+        '<article class="card" data-id="' + escapeHtml(item.id) + '">' +
+          '<div class="card-top"><span class="idx">' + num + '</span>' +
+          '<span class="pos">' + pileLabel(pile) + " " + n + " / " + list.length + "</span></div>" +
+          "<h2>" + escapeHtml(item.title) + "</h2>" +
+          '<p class="why">' + escapeHtml(item.why || "") + "</p>" +
+          '<a class="orig" href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="orig-label">打开' + domainOf(item.link) + "</span>" +
+            '<span class="orig-url">' + escapeHtml(item.link) + "</span></a>" +
+        "</article>";
+      skip.disabled = list.length < 2;
+      var isBusy = !!busy[item.id];
+      document.getElementById("btn-up").disabled = isBusy;
+      document.getElementById("btn-down").disabled = isBusy;
+      writeBtn.disabled = isBusy;
     }
 
     function postPayload(payload) {
@@ -558,10 +559,10 @@
       });
     }
 
-    function sendRating(item, rating, fromShelf) {
+    function sendRating(item, rating) {
       if (!item || (rating !== "up" && rating !== "down")) return;
       if (busy[item.id]) return;
-      if (ratingOf(item.id) === rating) return;
+      if (statusOf(item) === rating) return;
       var prev = readLocal()[item.id] || null;
       var payload = {
         type: "sucai-feedback",
@@ -574,7 +575,7 @@
       busy[item.id] = true;
       recordLocal(item, rating);
       var card = document.querySelector(".card");
-      if (!fromShelf && card && !prefersReducedMotion()) {
+      if (card && !prefersReducedMotion()) {
         card.classList.add("is-out");
       }
       render();
@@ -584,7 +585,6 @@
         render();
       }).catch(function () {
         restoreLocal(item.id, prev);
-        focusItem(item.id);
         showToast("没发成", true);
         busy[item.id] = false;
         render();
@@ -592,28 +592,58 @@
     }
 
     function rateCurrent(rating) {
-      sendRating(current(), rating, false);
+      sendRating(current(), rating);
+    }
+
+    function sendWrite() {
+      var item = current();
+      if (!item || statusOf(item) !== "up") return;
+      if (busy[item.id]) return;
+      var payload = {
+        type: "sucai-feedback",
+        id: item.id,
+        action: "write",
+        rating: "write",
+        title: item.title,
+        link: item.link,
+        at: nowISO()
+      };
+      busy[item.id] = true;
+      render();
+      postPayload(payload).then(function () {
+        showToast("已记下", false);
+        busy[item.id] = false;
+        render();
+      }).catch(function () {
+        showToast("没发成", true);
+        busy[item.id] = false;
+        render();
+      });
     }
 
     function skip() {
-      var list = remaining();
+      var list = inPile(pile);
       if (list.length < 2) return;
-      cursor = (cursor + 1) % list.length;
+      cursors[pile] = (cursorOf(pile) + 1) % list.length;
+      render();
+    }
+
+    function setPile(id) {
+      var ok = false;
+      PILES.forEach(function (p) { if (p.id === id) ok = true; });
+      if (!ok || pile === id) return;
+      pile = id;
       render();
     }
 
     document.getElementById("btn-up").addEventListener("click", function () { rateCurrent("up"); });
     document.getElementById("btn-down").addEventListener("click", function () { rateCurrent("down"); });
+    document.getElementById("btn-write").addEventListener("click", sendWrite);
     document.getElementById("btn-skip").addEventListener("click", skip);
-    document.getElementById("toggle-shelves").addEventListener("click", function () {
-      shelvesOpen = !shelvesOpen;
-      renderShelves();
-    });
-    document.getElementById("shelves").addEventListener("click", function (e) {
-      var btn = e.target.closest("button[data-rating]");
+    document.getElementById("piles").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-pile]");
       if (!btn) return;
-      var item = findItem(btn.getAttribute("data-id"));
-      sendRating(item, btn.getAttribute("data-rating"), true);
+      setPile(btn.getAttribute("data-pile"));
     });
 
     function loadFallback() {
@@ -627,7 +657,6 @@
 
     function boot(raw) {
       rawData = raw && Array.isArray(raw.items) ? raw : { items: [], updated_at: "" };
-      if (cursor >= remaining().length) cursor = 0;
       render();
     }
 
