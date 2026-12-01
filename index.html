@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#00BCA8">
+  <meta name="theme-color" content="#7EC3F8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>素材</title>
@@ -18,13 +18,14 @@
     }
 
     :root {
-      --tarp: #00BCA8;
-      --tarp-deep: #007A6E;
+      --tarp: #7EC3F8;
+      --tarp-deep: #2F86D6;
       --sticker: #FFF44F;
       --ink: #1B0C3A;
-      --paper: #F4FFFC;
-      --mint: #B8FFF0;
-      --mint-ink: #06281E;
+      --paper: #F7FBFF;
+      --mint: #3BE38A;
+      --mint-ink: #0A2A18;
+      --on-tarp: var(--ink);
       --shadow: 6px 6px 0 var(--ink);
       --display: "Smiley Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
       --body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -35,8 +36,8 @@
     body {
       min-height: 100dvh;
       background:
-        radial-gradient(circle at 12% 8%, rgba(255, 244, 79, .28), transparent 28%),
-        radial-gradient(circle at 100% 0%, rgba(27, 12, 58, .16), transparent 32%),
+        radial-gradient(circle at 12% 8%, rgba(255, 244, 79, .22), transparent 28%),
+        radial-gradient(circle at 100% 0%, rgba(47, 134, 214, .18), transparent 32%),
         var(--tarp);
       color: var(--ink);
       font-family: var(--body);
@@ -70,7 +71,7 @@
     .kicker {
       font-family: var(--display);
       font-size: 15px;
-      color: var(--paper);
+      color: var(--on-tarp);
       letter-spacing: .04em;
     }
     h1 {
@@ -95,7 +96,7 @@
     }
     .lead {
       margin: 12px 0 0;
-      color: var(--paper);
+      color: var(--on-tarp);
       font-size: 15px;
       line-height: 1.55;
       max-width: 28em;
@@ -202,7 +203,7 @@
       margin: 16px auto 0;
       background: none;
       border: 0;
-      color: var(--paper);
+      color: var(--on-tarp);
       font-family: var(--display);
       font-size: 18px;
       padding: 8px 16px;
@@ -246,7 +247,7 @@
       margin: 16px 0 8px;
       font-family: var(--display);
       font-size: 22px;
-      color: var(--paper);
+      color: var(--on-tarp);
     }
     .shelf-item {
       background: var(--paper);
@@ -278,7 +279,7 @@
     }
     .mini.is-on { background: var(--sticker); }
     .mini.up.is-on { background: var(--mint); }
-    .shelf-empty { color: var(--paper); margin: 0; font-size: 14px; }
+    .shelf-empty { color: var(--on-tarp); margin: 0; font-size: 14px; }
 
     #toast {
       position: fixed;
@@ -301,7 +302,7 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
-    #toast.bad { color: #C8FFF4; }
+    #toast.bad { color: #D6ECFF; }
 
     @media (prefers-reduced-motion: reduce) {
       .card, #toast, .verdict { transition: none !important; }
