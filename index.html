@@ -23,8 +23,6 @@
       --sticker: #FFF44F;
       --ink: #1B0C3A;
       --paper: #F7FBFF;
-      --mint: #3BE38A;
-      --mint-ink: #0A2A18;
       --on-tarp: var(--ink);
       --shadow: 6px 6px 0 var(--ink);
       --display: "Smiley Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
@@ -193,7 +191,7 @@
       padding: 10px 8px 8px;
     }
     .verdict .emo { font-size: 36px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-    #btn-up { background: var(--mint); color: var(--mint-ink); }
+    #btn-up { background: var(--tarp-deep); color: var(--paper); }
     #btn-down { background: var(--paper); color: var(--ink); }
     .verdict:active { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
     .verdict:disabled { opacity: .45; cursor: default; transform: none; }
@@ -278,7 +276,7 @@
       background: var(--paper);
     }
     .mini.is-on { background: var(--sticker); }
-    .mini.up.is-on { background: var(--mint); }
+    .mini.up.is-on { background: var(--tarp-deep); color: var(--paper); }
     .shelf-empty { color: var(--on-tarp); margin: 0; font-size: 14px; }
 
     #toast {
