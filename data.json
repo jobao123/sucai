@@ -1,0 +1,138 @@
+{
+  "updated_at": "2026-12-01T09:38:48+08:00",
+  "items": [
+    {
+      "id": "2127000368580038853",
+      "title": "开源机械原理动画 Inkworks",
+      "link": "https://x.com/shenxiankk/status/2127000368580038853",
+      "why": "开源项目 Inkworks 把交互式机械原理动画做成免费，不用装重型 CAD、不用手动建三维模型、也不用再导出渲染视频，用 Three.js 就能在本地跑工程蓝图风格的 3D 拆解，Claude Code、Codex、Cursor、Gemini CLI、OpenCode 都能装。",
+      "status": "open"
+    },
+    {
+      "id": "2126701044960997558",
+      "title": "开源技能被国内自媒体传开",
+      "link": "https://x.com/CommunismHaruh1/status/2126701044960997558",
+      "why": "作者是大二学生，自己没运营过公众号和视频号，开源的 CAD 绘图技能却被国内自媒体介绍；有人找他咨询时说是在微信刷到的，一篇介绍文章就有 635 次转发，还有文章把未经验证的兼容性当成已支持功能来推。",
+      "status": "open"
+    },
+    {
+      "id": "2125817185964839354",
+      "title": "X收益填港卡格式要小心",
+      "link": "https://x.com/Jackson77li/status/2125817185964839354",
+      "why": "作者说填X收益收款的港卡时，卡号前三位不用填、姓名中间要空格，填错会收不了款还要来回退款扣手续费。",
+      "status": "open"
+    },
+    {
+      "id": "2124568594704904561",
+      "title": "戴巫师帽橘猫对着电脑加班",
+      "link": "https://x.com/ousafadenha/status/2124568594704904561",
+      "why": "帖子写：本想靠工作求财务稳定，结果把自己搞得精神不稳。视频画面是一只戴深蓝色巫师帽的橘猫，趴在键盘前对着显示器，旁边搁着鼠标，背景是粉色桌面。",
+      "status": "open"
+    },
+    {
+      "id": "2122633782654370068",
+      "title": "开源工具可复刻爆款视频",
+      "link": "https://x.com/tuturetom/status/2122633782654370068",
+      "why": "作者宣布开源 OpenMotion，称还原度超95%，不必用 Fable 5.2 也能复刻爆款视频，并说是全栈 Claude Motion 和剪映的平替，支持 20+ AI agent。",
+      "status": "open"
+    },
+    {
+      "id": "2122449636774302154",
+      "title": "焦虑时听这首，三十秒呼吸会变",
+      "link": "https://x.com/ThoNg676733/status/2122449636774302154",
+      "why": "作者说如果你正在焦虑，听这首曲子，大约三十秒呼吸就会开始变化，是音符之间的静默在安抚身体。",
+      "status": "open"
+    },
+    {
+      "id": "2119327014041842157",
+      "title": "用 GPT 生图做剪纸动画",
+      "link": "https://x.com/lemomo_ai/status/2119327014041842157",
+      "why": "作者用 GPT 的生图能力做剪纸动画，内容可控、成本很低，可以当 AI 做动画的案例素材。",
+      "status": "open"
+    },
+    {
+      "id": "2120410995592139253",
+      "title": "删掉三分之一 Skills 更清爽",
+      "link": "https://x.com/HiTw93/status/2120410995592139253",
+      "why": "作者说他把自己的 Skills 删了近三分之一并精简了项目上下文，认为模型变强后要常裁剪给模型的信息，值得发观点。",
+      "status": "open"
+    },
+    {
+      "id": "2119986765406916812",
+      "title": "测新模型别给题目，让它自己挑一个最能露本事的",
+      "link": "https://x.com/op7418/status/2119986765406916812",
+      "why": "想知道一个新帮手有几斤几两，别给它出题，让它自己挑一件最拿手的做给你看。",
+      "status": "open"
+    },
+    {
+      "id": "2119984569600623056",
+      "title": "以前要正经报价外包的官网 3D 厂区图，现在新模型十分钟复刻",
+      "link": "https://x.com/AdrianPunk115/status/2119984569600623056",
+      "why": "做工厂的人，官网上那张会转的厂区 3D 图，以前是要花一笔外包钱的活，现在有人十分钟就做出来了。",
+      "status": "open"
+    },
+    {
+      "id": "2117363878266904620",
+      "title": "固定步骤交给自动化，只在要判断的那一步叫 AI",
+      "link": "https://x.com/wadefoster/status/2117363878266904620",
+      "why": "AI 每一步都在「想」，所以每天都一样的搬运活让它亲自干，最费钱；就像流水线只在质检那一格放个老师傅，其他格子交给机器。",
+      "status": "open"
+    },
+    {
+      "id": "2117899425733554628",
+      "title": "你不需要新界面，你需要别再当那个卡脖子的人",
+      "link": "https://x.com/poteto/status/2117899425733554628",
+      "why": "手下的帮手越多，所有事越容易排队等你一个人点头；换个更好看的看板，只是把排队的事摆整齐了。",
+      "status": "open"
+    },
+    {
+      "id": "413b8c1e4be5810394c5f7f19eff1b5a",
+      "title": "额度连着三天成了主角",
+      "link": "https://app.notion.com/p/413b8c1e4be5810394c5f7f19eff1b5a",
+      "why": "用 AI 最狠的人，每天都在等额度重置。",
+      "status": "open"
+    },
+    {
+      "id": "410b8c1e4be58169-svg-juese",
+      "title": "先用 SVG 定角色，再做成循环短片",
+      "link": "https://app.notion.com/p/410b8c1e4be58169bc91eacad9629eab",
+      "why": "AI 动画先定一个 SVG 角色，视频版直接沿用它。",
+      "status": "open"
+    },
+    {
+      "id": "410b8c1e4be58169-gif-yichang",
+      "title": "一张 GIF 只装得下一个场景、一个动作、一个情绪转折",
+      "link": "https://app.notion.com/p/410b8c1e4be58169bc91eacad9629eab",
+      "why": "剧情 GIF 不好看，多半是塞进了一整段故事。",
+      "status": "open"
+    },
+    {
+      "id": "410b8c1e4be58169-gengtu",
+      "title": "画梗图角色，AI 没先查它长什么样",
+      "link": "https://app.notion.com/p/410b8c1e4be58169bc91eacad9629eab",
+      "why": "AI 画梗图翻车，常常是它根本不认识这个梗。",
+      "status": "open"
+    },
+    {
+      "id": "410b8c1e4be58169-edu-diao",
+      "title": "没手动用 AI，额度却几小时掉了三成多",
+      "link": "https://app.notion.com/p/410b8c1e4be58169bc91eacad9629eab",
+      "why": "你没在用 AI，它的后台巡检可能正替你烧额度。",
+      "status": "open"
+    },
+    {
+      "id": "40fb8c1e4be58184-san-luzi",
+      "title": "一堆乱资料，拆三路子 Agent 再汇总",
+      "link": "https://app.notion.com/p/40fb8c1e4be581848612d9abefd1462f",
+      "why": "一个 Agent 搞不定的乱活，按证据来源拆三路就顺了。",
+      "status": "open"
+    },
+    {
+      "id": "40fb8c1e4be58184-kaopu-chajian",
+      "title": "找「靠谱插件」，AI 先只看了商店和官网",
+      "link": "https://app.notion.com/p/40fb8c1e4be581848612d9abefd1462f",
+      "why": "AI 推荐的「好用工具」，可能只是开发者自己夸的。",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.env
+*.bak
+*.bak-*
+ntfy-topic.txt
+sucai-private/
+../sucai-private/
+.DS_Store
+__pycache__/
