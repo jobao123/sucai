@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-02T22:31:18+08:00",
+  "updated_at": "2026-12-03T22:31:00+08:00",
   "items": [
+    {
+      "id": "2128321758390612121",
+      "title": "纯代码搓出五座像素微缩沙盘",
+      "link": "https://x.com/aiiii498/status/2128321758390612121",
+      "why": "作者介绍开源项目 Pixel Plays：不贴一张外部图片，用不到 20KB 的原生 JS 纯代码做出 5 座会动的像素微缩沙盘，有古石桥跳水溅水花、雷暴前抢收被风吹飞的床单、红土网球抢七、棕榈树下滑板冲坡和草地滚球，风吹树叶和闪电阴影都是实时渲染；MIT 开源，已经 600 多 Star。视频封面是九宫格像素小场景：石桥上有行人、白房子天台晾着彩衣（有一格换成了雷暴天）、红土网球场对打、棕榈树下的滑板弯道，还有草地里的滚球场。",
+      "detail": "作者问：不贴一张外部图片，光靠不到 20KB 的原生 JS 代码能画出多细腻的像素微缩景观？他介绍 GitHub 上开源的 Pixel Plays，用纯代码手搓了 5 座会动的像素微缩沙盘：古石桥跳水溅起水花、雷暴大雨前天台抢收吹飞的床单、红土网球抢七、棕榈树滑板冲坡和草地滚球，风吹树叶与闪电阴影全是实时渲染；MIT 开源免费，已经 600 多 Star。配的视频封面是九宫格像素小场景：石桥上有行人、白房子天台晾着彩衣（有一格换成了雷暴天）、红土网球场对打、棕榈树下的滑板弯道，还有草地里的滚球场。",
+      "status": "open"
+    },
+    {
+      "id": "2128134475250827449",
+      "title": "让 bot 先读官方指南再给建议",
+      "link": "https://x.com/benln/status/2128134475250827449",
+      "why": "作者提醒：让自己的 bot 把最新的官方指南通读一遍，再按你的 bot 给出实践建议。附图是 Grok Bot 指南站首页，大标题 Guides for Grok Bot，写着 24 guides, 9 teams，分类有 Design、Product、Engineering 等，下面三张卡片分别是 Grok Bot for Admins、for SEO and AEO、for Founders。",
+      "detail": "作者发了一条提示：让你的 bot 把最新的指南过一遍，再针对你的 bot 推荐实践做法，并指向 https://grok.com/guides/bot。附图是指南站首页：左上大标题 Guides for Grok Bot，右边说明 How teams actually use Grok Bot，有 Get Grok Bot 和 Start from a template 两个按钮；中间写 24 guides, 9 teams，分类有 Design、Product、Engineering、Getting started、Support、Marketing、Recruiting、Sales、Legal；下面三张彩色卡片分别是 Grok Bot for Admins（Getting started，11 月 30 日，10 分钟）、Grok Bot for SEO and AEO（Marketing，6 分钟）、Grok Bot for Founders（Getting started，12 分钟）。",
+      "status": "open"
+    },
     {
       "id": "2127701706242925017",
       "title": "11 套渐变配色卡直接抄",
