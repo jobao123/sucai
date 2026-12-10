@@ -1,6 +1,13 @@
 {
-  "updated_at": "2026-12-07T22:40:36+08:00",
+  "updated_at": "2026-12-10T22:38:11+08:00",
   "items": [
+    {
+      "id": "2130725132125843869",
+      "title": "开源插件留住ChatGPT旧语音",
+      "link": "https://x.com/shaunralston/status/2130725132125843869",
+      "why": "ChatGPT 的标准语音模式可能要下线，作者做了一个免费开源的 Chrome 插件 Standard Voice Companion：装好点「Start」，就能用任意 ChatGPT 模型、配上熟悉的老音色，全程免手动对话，还带了 #KeepStandardVoice 话题。配图是三张插件截图，分别是「在听」「在想」「在说」三种状态。",
+      "status": "open"
+    },
     {
       "id": "2129757792991142072",
       "title": "AI一句搓出60秒卡点大片",
