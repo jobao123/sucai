@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-10T22:38:11+08:00",
+  "updated_at": "2026-12-16T22:31:20+08:00",
   "items": [
+    {
+      "id": "2131886301737574643",
+      "title": "xQc直播高光剪成15分钟",
+      "link": "https://x.com/alexmichael/status/2131886301737574643",
+      "why": "作者把 xQc 前一天直播里的高光片段剪成了 15 分钟，并按时间点列出：xQc 开始 slop coding、说「It's gonna cost a lot, I don't give a shit」、停用 Fable 5.2 把 Astra 6.3 升为老板、变成有意识的 vibe coder、发现 git、夸 Astra 是史上最好的模型、第一次碰上用量重置、MEGA SWARM、意识到自己身处奇点、Astra 想让他同时开 1000 个 Blender 会话、说「My job is to write slop prompt」、让 Claude 把自己开掉、求 Codex 把通知调小，最后终于玩上自己 vibe coding 做的游戏。视频封面是深色的 YouTube 首页录屏，左下角小窗里是戴耳机、穿黑衣、正在吃东西的 xQc，画面中间叠着「SWARM TIME」，底部字幕是 “not the arbiter of the truth.”",
+      "status": "open"
+    },
+    {
+      "id": "2131569781367271769",
+      "title": "GPT-6.3 六点九秒做出动效",
+      "link": "https://x.com/Varcyyyy/status/2131569781367271769",
+      "why": "帖子说 GPT-6.3 只用 6.9 秒就做出了这段画面。视频封面是白底加浅灰网格，中间是蓝色大字「split ting」，字母被斜着错开，字后面有几道斜向的蓝色半透明飘带，像被切开后又错位叠在一起。",
+      "status": "open"
+    },
     {
       "id": "2130725132125843869",
       "title": "开源插件留住ChatGPT旧语音",
